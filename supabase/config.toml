@@ -1,0 +1,13 @@
+project_id = "dibtuzygwdjxpczlletw"
+
+[functions.translate]
+verify_jwt = false
+
+[functions.send-origin-email]
+verify_jwt = false
+
+[functions.submit-origin]
+verify_jwt = false
+
+[functions.send-contact-email]
+verify_jwt = false

@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ZFP Estate Design System - One57 Inspired Quiet Luxury */
+
+@layer base {
+  :root {
+    /* Light Palette - Quiet Luxury */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+
+    --card: 40 20% 98%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Warm stone primary */
+    --primary: 30 10% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm off-white secondary */
+    --secondary: 40 15% 96%;
+    --secondary-foreground: 0 0% 15%;
+
+    /* Light muted tones */
+    --muted: 40 10% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Subtle warm accent - no gold */
+    --accent: 30 8% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 10% 88%;
+    --input: 40 10% 94%;
+    --ring: 30 10% 25%;
+
+    --radius: 0px;
+    
+    /* Header offset for scroll targeting */
+    --header-offset: 96px;
+    --charcoal: 0 0% 10%;
+    --stone: 30 10% 25%;
+    --stone-light: 30 8% 35%;
+    --warm-gray: 35 8% 55%;
+    --cream: 40 30% 97%;
+    --ivory: 40 20% 95%;
+    --sand: 35 15% 92%;
+    --linen: 40 15% 88%;
+    --champagne: 38 35% 65%;
+
+    /* Shadows - subtle and elegant */
+    --shadow-soft: 0 4px 20px -4px hsla(0, 0%, 0%, 0.08);
+    --shadow-elegant: 0 20px 60px -15px hsla(0, 0%, 0%, 0.12);
+
+    /* Sidebar */
+    --sidebar-background: 40 20% 98%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 30 10% 25%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 15% 94%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 40 10% 88%;
+    --sidebar-ring: 30 10% 25%;
+  }
+
+  .dark {
+    /* Keep same light theme - this is a luxury light design */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 40 20% 98%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 30 10% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 15% 96%;
+    --secondary-foreground: 0 0% 15%;
+    --muted: 40 10% 94%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 30 8% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 10% 88%;
+    --input: 40 10% 94%;
+    --ring: 30 10% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  /* Scroll margin for sticky header offset */
+  .scroll-target,
+  [id^="cooperation-form"],
+  [id^="opportunity-form"],
+  [id^="investment-form"],
+  [id="contact-form"],
+  section[id] {
+    scroll-margin-top: var(--header-offset);
+  }
+
+  /* Scroll highlight animation for target forms/sections */
+  .scroll-highlight {
+    animation: scroll-highlight-pulse 500ms ease-out;
+  }
+
+  @keyframes scroll-highlight-pulse {
+    0% {
+      box-shadow: 0 0 0 0 hsla(38, 35%, 65%, 0), inset 0 0 0 0 hsla(38, 35%, 65%, 0);
+      outline: 2px solid transparent;
+      outline-offset: 0;
+    }
+    20% {
+      box-shadow: 0 0 20px 0 hsla(38, 35%, 65%, 0.15), inset 0 0 0 0 hsla(38, 35%, 65%, 0.03);
+      outline: 2px solid hsla(38, 35%, 65%, 0.4);
+      outline-offset: 4px;
+    }
+    100% {
+      box-shadow: 0 0 0 0 hsla(38, 35%, 65%, 0), inset 0 0 0 0 hsla(38, 35%, 65%, 0);
+      outline: 2px solid transparent;
+      outline-offset: 8px;
+    }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    
+    .scroll-highlight {
+      animation: none;
+    }
+    
+    .reveal-animated {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    
+    .scroll-highlight {
+      animation: none;
+    }
+  }
+
+  /* Didone-style serif for headings - high contrast, elegant */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+    line-height: 1.15;
+    letter-spacing: 0.12em;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl lg:text-4xl;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+  }
+
+  h4 {
+    @apply text-lg md:text-xl;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+  }
+}
+
+@layer components {
+  .text-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .text-editorial {
+    font-family: 'EB Garamond', serif;
+  }
+
+  .text-body {
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  /* Logo typography - Didone style, high contrast */
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: hsl(var(--charcoal));
+  }
+
+  .text-charcoal {
+    color: hsl(var(--charcoal));
+  }
+
+  .text-stone {
+    color: hsl(var(--stone));
+  }
+
+  .text-warm-gray {
+    color: hsl(var(--warm-gray));
+  }
+
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+
+  .bg-ivory {
+    background-color: hsl(var(--ivory));
+  }
+
+  .bg-sand {
+    background-color: hsl(var(--sand));
+  }
+
+  .bg-linen {
+    background-color: hsl(var(--linen));
+  }
+
+  /* Editorial thin line */
+  .line-editorial {
+    @apply w-12 h-px;
+    background: hsl(var(--border));
+  }
+
+  /* Cinematic overlay - dark gradient for text readability */
+  .overlay-cinematic {
+    background: linear-gradient(
+      180deg,
+      hsla(0, 0%, 0%, 0.15) 0%,
+      hsla(0, 0%, 0%, 0.35) 50%,
+      hsla(0, 0%, 0%, 0.65) 100%
+    );
+  }
+
+  /* Subtle border */
+  .border-subtle {
+    border-color: hsla(0, 0%, 0%, 0.08);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+@layer utilities {
+  /* Smooth transitions */
+  .transition-luxury {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Text balance for headlines */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Container with luxury padding */
+  .container-luxury {
+    @apply max-w-7xl mx-auto px-6 md:px-8 lg:px-16;
+  }
+
+  /* Section spacing - compact editorial rhythm */
+  .section-padding {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  /* Header states */
+  .header-transparent {
+    @apply bg-transparent;
+  }
+
+  .header-solid {
+    @apply bg-white/95 backdrop-blur-sm border-b border-border;
+  }
+}
